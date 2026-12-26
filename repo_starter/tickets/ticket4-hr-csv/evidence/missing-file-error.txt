@@ -1,2 +1,5 @@
-﻿Input file not found: .\input\nope.csv
+PROVES: a missing input file gives one clear message and exit code 1, with no stack trace.
+COMMAND: powershell -NoProfile -ExecutionPolicy Bypass -File .\Build-StaffReport.ps1 -InputPath .\input\nope.csv -OutputDir .\output 2>&1 | Out-File .\evidence\missing-file-error.txt -Encoding UTF8 ; then: Add-Content .\evidence\missing-file-error.txt "exit code: $LASTEXITCODE"
+
+Input file not found: .\input\nope.csv
 exit code: 1

@@ -1,4 +1,7 @@
-﻿
+PROVES: comment-based help works. Get-Help shows SYNOPSIS, DESCRIPTION, both parameters and the EXAMPLE.
+COMMAND: Get-Help .\Build-StaffReport.ps1 -Full | Out-File .\evidence\get-help-output.txt -Encoding UTF8
+
+
 NAME
     C:\Users\student\Desktop\ticket4\Build-StaffReport.ps1
     
