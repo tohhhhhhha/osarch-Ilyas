@@ -27,6 +27,19 @@ Write-Host "Input file found: $InputPath"
 $rows = @(Import-Csv -LiteralPath $InputPath -Encoding UTF8)
 Write-Host "Rows in: $($rows.Count)"
 
+# --- check the columns (peer review fix) ---
+if ($rows.Count -eq 0) {
+    Write-Host "Input file has no data rows: $InputPath" -ForegroundColor Red
+    exit 1
+}
+$required = @('EmployeeID','FullName','Email','Department','Position','HireDate','Salary')
+$have     = @($rows[0].PSObject.Properties.Name)
+$missing  = @($required | Where-Object { $have -notcontains $_ })
+if ($missing.Count -gt 0) {
+    Write-Host "Missing column(s) in input file: $($missing -join ', ')" -ForegroundColor Red
+    exit 1
+}
+
 # --- Part 3: clean names ---
 $textInfo = [System.Globalization.CultureInfo]::InvariantCulture.TextInfo
 $namesFixed = 0
@@ -139,7 +152,7 @@ if (-not (Test-Path -LiteralPath $OutputDir)) {
 $outDir   = (Resolve-Path -LiteralPath $OutputDir).Path
 $csvPath  = Join-Path $outDir 'staff-clean.csv'
 $utf8Bom  = New-Object System.Text.UTF8Encoding($true)
-$csvLines = $final | ConvertTo-Csv -NoTypeInformation
+$csvLines = $final | ConvertTo-Csv -NoTypeInformation -UseCulture
 [System.IO.File]::WriteAllLines($csvPath, $csvLines, $utf8Bom)
 Write-Host "Written: $csvPath"
 

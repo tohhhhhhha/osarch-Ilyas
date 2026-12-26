@@ -1,0 +1,5 @@
+﻿PROVES: after the peer review fix, a file with a missing column gives one clear message and exit code 1, and nothing is written.
+Input file found: C:\Users\student\AppData\Local\Temp\bad-header.csv
+Rows in: 47
+Missing column(s) in input file: Email
+exit code: 1

@@ -1,0 +1,42 @@
+﻿PROVES: Build-StaffReport.ps1 runs on a computer that is not the author's, run by another person from this README. Machine: DESKTOP-95N90DT | User: User | PowerShell 5.1.26100.10248 | Culture: ru-RU | 12/27/2026 00:01:59
+Input file found: .\staff-raw.csv
+Rows in: 47
+  'дана жұмабаева' -> 'Дана Жұмабаева'
+  'ӘСЕЛ ТӨЛЕУОВА' -> 'Әсел Төлеуова'
+  'ЕРЛАН   ҚАСЫМОВ ' -> 'Ерлан Қасымов'
+  'Камила Рахимова  ' -> 'Камила Рахимова'
+  'АЛИЯ БЕКОВА' -> 'Алия Бекова'
+  'мадина ахметжанова' -> 'Мадина Ахметжанова'
+  'ләззат сәрсенова' -> 'Ләззат Сәрсенова'
+  'Арман  Жаксылыков' -> 'Арман Жаксылыков'
+  'сергей петров' -> 'Сергей Петров'
+  'ЖАНСАЯ ӨМІРЗАҚ' -> 'Жансая Өмірзақ'
+  'ҚАЙРАТ ҮСЕНОВ' -> 'Қайрат Үсенов'
+  'мария иванова' -> 'Мария Иванова'
+Names fixed: 12
+  duplicate: ID 1001 a.nurlanova@company.kz (same as ID 1001)
+  duplicate: ID 1011 d.saparova@company.kz (same as ID 1011)
+  duplicate: ID 1033 l.sarsenova@company.kz (same as ID 1033)
+  duplicate: ID 1020 k.ussenov@company.kz (same as ID 1020)
+  duplicate: ID 1005 m.ivanova@company.kz (same as ID 1005)
+Duplicates removed: 5
+Rows after dedup: 42
+Departments fixed: 21
+  bad date: ID 1042 '31.02.2023'
+Bad dates: 1
+Clean rows: 38
+Flagged rows: 4
+Written: C:\Users\User\OneDrive\Desktop\check-togzhan\out\staff-clean.csv
+Written: C:\Users\User\OneDrive\Desktop\check-togzhan\out\staff-report.html
+
+===== SUMMARY =====
+Rows in:            47
+Duplicates removed: 5
+Clean rows:         38
+Flagged rows:       4
+  ID 1039: missing email
+  ID 1040: missing department
+  ID 1041: missing name
+  ID 1042: test record; bad hire date 31.02.2023
+Clean CSV:   C:\Users\User\OneDrive\Desktop\check-togzhan\out\staff-clean.csv
+HTML report: C:\Users\User\OneDrive\Desktop\check-togzhan\out\staff-report.html

@@ -102,6 +102,7 @@ Every file in evidence/ starts with a PROVES line and the command that made it.
 - evidence/get-help-output.txt: Get-Help shows my help text (synopsis, description, both parameters, example).
 - evidence/missing-file-error.txt: run with a file that does not exist. One line "Input file not found", exit code 1, no stack trace.
 - evidence/run-on-another-machine.txt: my partner ran the script on her own laptop from this README. The first line shows her computer name, user, PowerShell version and language.
+- evidence/missing-column-error.txt: the Email column renamed to Mail. One line "Missing column(s) in input file: Email", exit code 1, nothing written.
 - output/staff-clean.csv and output/staff-report.html: the results.
 
 Summary from my run:
@@ -119,10 +120,19 @@ Flagged rows:       4
 
 Clean rows by department: Finance 7, HR 7, IT 10, Operations 7, Sales 7.
 
-Peer run: (partner name) ran my script on her laptop using only this README and got (result). I ran her script in my VM: (result).
+Peer run and review: Azat Zhansaya ran my script on her own laptop (DESKTOP-95N90DT, Windows PowerShell 5.1.26100, Russian regional settings ru-RU) using only this README. She got the same numbers: 47 rows in, 5 duplicates removed, 38 clean, 4 flagged, and the Kazakh letters were correct. Her output is evidence/run-on-another-machine.txt.
+
+She also tried to break the script and found three problems. What I did with them:
+
+1. A renamed column (Email -> Mail) gave many red errors, exit code 0 and a false "Written". Fixed: the script now checks the column names right after Import-Csv and stops with one line and exit code 1 (evidence/missing-column-error.txt).
+2. A second row with the same email but a different salary was removed as a normal duplicate, with no warning. Not fixed yet, see section 5.
+3. With Russian settings, Excel opened the CSV in one column, because Russian Excel expects ; and not ,. Fixed: ConvertTo-Csv -UseCulture, so the separator comes from the Windows settings of the computer that runs the script. The cost: the file is different on different computers (comma on mine, semicolon on hers).
+
+Her run was before these fixes. After the fixes I ran the script on the HR file again and got the same 47 / 5 / 38 / 4.
 
 ## 5. What I would do differently
 
+- Flag duplicates that are not really the same. My partner showed that a second row with the same email but a different salary is removed with no warning. Next time I would compare the two rows and flag the pair for HR instead of silently keeping the first one.
 - I would use VS Code instead of Notepad. A few times I ran the old version because I forgot to save.
 - I used Write-Host for the output. Write-Host does not go into a file with a normal > redirect, so making the evidence files was harder: I had to start a new powershell process and use 2>&1. Next time I would use Write-Output.
 - I would look at all the data first, before writing code. I found the problems one by one while writing the script.
