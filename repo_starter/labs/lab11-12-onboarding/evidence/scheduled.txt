@@ -1,0 +1,114 @@
+=== Linux (cron) ===
+$ crontab -l
+* * * * * { date; /home/student/lab11-12-onboarding/scripts/tool.sh disk; } >> /home/student/disk.log 2>&1
+
+$ cat ~/disk.log
+Sun Dec 27 12:11:01 AM +05 2026
+Filesystem                  Size  Used Avail Use% Mounted on
+udev                        925M     0  925M   0% /dev
+tmpfs                       196M  788K  196M   1% /run
+efivarfs                    256K   41K  216K  16% /sys/firmware/efi/efivars
+/dev/mapper/lab01--vg-root   17G  1.3G   15G   9% /
+tmpfs                       980M     0  980M   0% /dev/shm
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs                       980M     0  980M   0% /tmp
+/dev/nvme0n2p3              919M  104M  752M  13% /boot
+/dev/nvme0n2p2              951M   11M  941M   2% /boot/efi
+none                        1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                       196M  4.0K  196M   1% /run/user/1000
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+Sun Dec 27 12:12:01 AM +05 2026
+Filesystem                  Size  Used Avail Use% Mounted on
+udev                        925M     0  925M   0% /dev
+tmpfs                       196M  788K  196M   1% /run
+efivarfs                    256K   41K  216K  16% /sys/firmware/efi/efivars
+/dev/mapper/lab01--vg-root   17G  1.3G   15G   9% /
+tmpfs                       980M     0  980M   0% /dev/shm
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs                       980M     0  980M   0% /tmp
+/dev/nvme0n2p3              919M  104M  752M  13% /boot
+/dev/nvme0n2p2              951M   11M  941M   2% /boot/efi
+none                        1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                       196M  4.0K  196M   1% /run/user/1000
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+Sun Dec 27 12:13:01 AM +05 2026
+Filesystem                  Size  Used Avail Use% Mounted on
+udev                        925M     0  925M   0% /dev
+tmpfs                       196M  788K  196M   1% /run
+efivarfs                    256K   41K  216K  16% /sys/firmware/efi/efivars
+/dev/mapper/lab01--vg-root   17G  1.3G   15G   9% /
+tmpfs                       980M     0  980M   0% /dev/shm
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs                       980M     0  980M   0% /tmp
+/dev/nvme0n2p3              919M  104M  752M  13% /boot
+/dev/nvme0n2p2              951M   11M  941M   2% /boot/efi
+none                        1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                       196M  4.0K  196M   1% /run/user/1000
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+Sun Dec 27 12:14:01 AM +05 2026
+Filesystem                  Size  Used Avail Use% Mounted on
+udev                        925M     0  925M   0% /dev
+tmpfs                       196M  788K  196M   1% /run
+efivarfs                    256K   41K  216K  16% /sys/firmware/efi/efivars
+/dev/mapper/lab01--vg-root   17G  1.3G   15G   9% /
+tmpfs                       980M     0  980M   0% /dev/shm
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs                       980M     0  980M   0% /tmp
+/dev/nvme0n2p3              919M  104M  752M  13% /boot
+/dev/nvme0n2p2              951M   11M  941M   2% /boot/efi
+none                        1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                       196M  4.0K  196M   1% /run/user/1000
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+
+=== Windows (Task Scheduler) ===
+PS> Get-ScheduledTaskInfo Lab11-Disk
+
+
+LastRunTime        : 12/26/2026 11:32:28 AM
+LastTaskResult     : 0
+NextRunTime        : 12/26/2026 11:33:27 AM
+NumberOfMissedRuns : 0
+TaskName           : Lab11-Disk
+TaskPath           : 
+PSComputerName     : 
+
+
+
+
+PS> Get-Content C:\lab\disk.log
+
+Saturday, December 26, 2026 11:30:30 AM
+
+
+
+Name Used (GB) Free (GB) Provider   Root  CurrentLocation
+---- --------- --------- --------   ----  ---------------
+C        33.68     29.28 FileSystem C:\  WINDOWS\system32
+D                        FileSystem D:\                  
+E         0.02      1.97 FileSystem E:\                  
+
+
+
+Saturday, December 26, 2026 11:31:31 AM
+
+
+
+Name Used (GB) Free (GB) Provider   Root  CurrentLocation
+---- --------- --------- --------   ----  ---------------
+C        33.89     29.06 FileSystem C:\  WINDOWS\system32
+D                        FileSystem D:\                  
+E         0.02      1.97 FileSystem E:\                  
+
+
+
+Saturday, December 26, 2026 11:32:33 AM
+
+
+
+Name Used (GB) Free (GB) Provider   Root  CurrentLocation
+---- --------- --------- --------   ----  ---------------
+C        34.04     28.92 FileSystem C:\  WINDOWS\system32
+D                        FileSystem D:\                  
+E         0.02      1.97 FileSystem E:\                  
+
+

@@ -1,0 +1,231 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261226112415
+Username: DESKTOP-5UHTR3O\student
+RunAs User: DESKTOP-5UHTR3O\student
+Configuration Name: 
+Machine: DESKTOP-5UHTR3O (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 4180
+PSVersion: 5.1.26100.9457
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9457
+BuildVersion: 10.0.26100.9457
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\lab\evidence\session-windows.txt
+PS C:\lab> Get-Help .\tool.ps1 -Examples
+
+NAME
+    C:\lab\tool.ps1
+
+SYNOPSIS
+    Small admin tool: disk, logged-on users, check an account, onboard a new employee.
+
+
+    -------------------------- EXAMPLE 1 --------------------------
+
+    PS C:\>.\tool.ps1 -Action Disk
+
+
+
+
+
+
+    -------------------------- EXAMPLE 2 --------------------------
+
+    PS C:\>.\tool.ps1 -Action Check -UserName dabenova
+
+
+
+
+
+
+    -------------------------- EXAMPLE 3 --------------------------
+
+    PS C:\>.\tool.ps1 -Action NewUser -UserName dabenova
+
+    Run in PowerShell opened as Administrator.
+
+
+
+
+
+
+
+PS C:\lab> Get-Help .\tool.ps1 -Examples
+
+NAME
+    C:\lab\tool.ps1
+
+SYNOPSIS
+    Small admin tool: disk, logged-on users, check an account, onboard a new employee.
+
+
+    -------------------------- EXAMPLE 1 --------------------------
+
+    PS C:\>.\tool.ps1 -Action Disk
+
+
+
+
+
+
+    -------------------------- EXAMPLE 2 --------------------------
+
+    PS C:\>.\tool.ps1 -Action Check -UserName dabenova
+
+
+
+
+
+
+    -------------------------- EXAMPLE 3 --------------------------
+
+    PS C:\>.\tool.ps1 -Action NewUser -UserName dabenova
+
+    Run in PowerShell opened as Administrator.
+
+
+
+
+
+
+
+PS C:\lab> .\tool.ps1
+1) Disk   2) Users   3) Check   4) NewUser   q) Quit
+
+Name Used (GB) Free (GB) Provider   Root CurrentLocation
+---- --------- --------- --------   ---- ---------------
+C        33.28     29.67 FileSystem C:\              lab
+D                        FileSystem D:\
+E         0.02      1.97 FileSystem E:\
+
+
+PS C:\lab> .\tool.ps1 -Action Disk
+
+Name Used (GB) Free (GB) Provider   Root CurrentLocation
+---- --------- --------- --------   ---- ---------------
+C        33.29     29.66 FileSystem C:\              lab
+D                        FileSystem D:\
+E         0.02      1.97 FileSystem E:\
+
+
+PS C:\lab> .\tool.ps1 -Action Users
+ USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+>student               console             1  Active      none   12/27/2026 12:17 AM
+PS C:\lab> .\tool.ps1 -Action Check -UserName student
+User name                    student
+Full Name
+Comment
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            10/24/2026 11:27:04 PM
+Password expires             Never
+Password changeable          10/24/2026 11:27:04 PM
+Password required            No
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   12/27/2026 12:17:27 AM
+
+Logon hours allowed          All
+
+Local Group Memberships      *Administrators
+Global Group memberships     *None
+The command completed successfully.
+
+
+Name            : student
+Enabled         : True
+PasswordLastSet : 10/25/2026 12:27:04 AM
+PasswordExpires :
+
+
+
+PS C:\lab> .\tool.ps1 -Action Dsk
+>> TerminatingError(tool.ps1): "Cannot validate argument on parameter 'Action'. The argument "Dsk" does not belong to the set "Disk,Users,Check,NewUser" specified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again."
+C:\lab\tool.ps1 : Cannot validate argument on parameter 'Action'. The argument "Dsk" does not belong to the set 
+"Disk,Users,Check,NewUser" specified by the ValidateSet attribute. Supply an argument that is in the set and then try 
+the command again.
+At line:1 char:20
++ .\tool.ps1 -Action Dsk
++                    ~~~
+    + CategoryInfo          : InvalidData: (:) [tool.ps1], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,tool.ps1
+C:\lab\tool.ps1 : Cannot validate argument on parameter 'Action'. The argument "Dsk" does not belong to the set "Disk,Users,Check,NewUser" specified by the ValidateSet attribute. Supply an argument that is in the set and then try the
+command again.
+At line:1 char:20
++ .\tool.ps1 -Action Dsk
++                    ~~~
+    + CategoryInfo          : InvalidData: (:) [tool.ps1], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,tool.ps1
+
+PS C:\lab> .\tool.ps1; "exit $LASTEXITCODE"
+1) Disk   2) Users   3) Check   4) NewUser   q) Quit
+tool.ps1: 'dsk' is not an entry. Use Disk, Users, Check or NewUser.
+exit 2
+PS C:\lab> .\tool.ps1 -Action Check; "exit $LASTEXITCODE"
+tool.ps1: give a user name, for example: .\tool.ps1 -Action Check -UserName dabenova
+exit 2
+PS C:\lab> .\tool.ps1 -Action Check -UserName 1x; "exit $LASTEXITCODE"
+tool.ps1: user name must be 3-16 lowercase letters or digits, got '1x'
+exit 2
+PS C:\lab> .\tool.ps1 -Action Check -UserName dabenova; "exit $LASTEXITCODE"
+tool.ps1: account 'dabenova' does not exist
+exit 1
+PS C:\lab> .\tool.ps1 -Action NewUser -UserName dabenova; "exit $LASTEXITCODE"
+tool.ps1: account 'dabenova' created, password must be changed at first logon
+exit 0
+PS C:\lab> .\tool.ps1 -Action Check -UserName dabenova
+User name                    dabenova
+Full Name
+Comment
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            12/26/2026 11:26:08 AM
+Password expires             2/6/2027 11:26:08 AM
+Password changeable          12/26/2026 11:26:08 AM
+Password required            No
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   Never
+
+Logon hours allowed          All
+
+Local Group Memberships      *staff                *Users
+Global Group memberships     *None
+The command completed successfully.
+
+
+Name            : dabenova
+Enabled         : True
+PasswordLastSet :
+PasswordExpires :
+
+
+
+PS C:\lab> .\tool.ps1 -Action NewUser -UserName dabenova; "exit $LASTEXITCODE"
+tool.ps1: account 'dabenova' already exists - nothing changed
+exit 3
+PS C:\lab> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261226112652
+**********************

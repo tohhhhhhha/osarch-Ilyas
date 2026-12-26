@@ -1,0 +1,96 @@
+Script started on 2026-12-27 00:07:11+05:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="207" LINES="64"]
+bash: warning: setlocale: LC_CTYPE: cannot change locale (UTF-8): No such file or directory
+bash: warning: setlocale: LC_CTYPE: cannot change locale (UTF-8): No such file or directory
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7m./scripts/tool.sh[27m./scripts/tool.sh
+[?2004l1) disk   2) users   3) check   4) newuser   q) quit
+Choose: ^[[A^[[A^[[B            1 1
+Filesystem                  Size  Used Avail Use% Mounted on
+udev                        925M     0  925M   0% /dev
+tmpfs                       196M  788K  196M   1% /run
+efivarfs                    256K   41K  216K  16% /sys/firmware/efi/efivars
+/dev/mapper/lab01--vg-root   17G  1.3G   15G   9% /
+tmpfs                       980M     0  980M   0% /dev/shm
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs                       980M     0  980M   0% /tmp
+/dev/nvme0n2p3              919M  104M  752M  13% /boot
+/dev/nvme0n2p2              951M   11M  941M   2% /boot/efi
+none                        1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                       196M  4.0K  196M   1% /run/user/1000
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7m./scripts/tool.sh disk[27m./scripts/tool.sh disk
+[?2004lFilesystem                  Size  Used Avail Use% Mounted on
+udev                        925M     0  925M   0% /dev
+tmpfs                       196M  788K  196M   1% /run
+efivarfs                    256K   41K  216K  16% /sys/firmware/efi/efivars
+/dev/mapper/lab01--vg-root   17G  1.3G   15G   9% /
+tmpfs                       980M     0  980M   0% /dev/shm
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs                       980M     0  980M   0% /tmp
+/dev/nvme0n2p3              919M  104M  752M  13% /boot
+/dev/nvme0n2p2              951M   11M  941M   2% /boot/efi
+none                        1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                       196M  4.0K  196M   1% /run/user/1000
+none                        1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7m./scripts/tool.sh users[27m./scripts/tool.sh users
+[?2004lstudent  sshd pts/0   2026-12-26 23:17 (192.168.246.1)
+student  seat0        2026-11-22 00:20
+student  tty1         2026-11-22 00:20
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7m./scripts/tool.sh check student[27m./scripts/tool.sh check student
+[?2004luid=1000(student) gid=1000(student) groups=1000(student),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),999(lpadmin),989(netdev)
+student:x:1000:1000:Togzhan,,,:/home/student:/bin/bash
+drwx------ 6 student student 4096 Dec 27 00:03 /home/student
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7m./scripts/tool.sh -h[27m./scripts/tool.sh -h
+[?2004lUsage: tool.sh [entry] [user]
+  disk            show disk usage
+  users           show who is logged on
+  check USER      show one account and its groups
+  newuser USER    onboard a new employee (run with sudo)
+  -h              show this help
+With no entry the tool shows a menu.
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7m./scripts/tool.sh dsk; echo "exit $?"[27m./scripts/tool.sh dsk; echo "exit $?"
+[?2004lUsage: tool.sh [entry] [user]
+  disk            show disk usage
+  users           show who is logged on
+  check USER      show one account and its groups
+  newuser USER    onboard a new employee (run with sudo)
+  -h              show this help
+With no entry the tool shows a menu.
+tool.sh: 'dsk' is not an entry. Use disk, users, check or newuser.
+exit 2
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7m./scripts/tool.sh check; echo "exit $?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./scripts/tool.sh check; echo "exit $?"
+[?2004ltool.sh: give a user name, for example: tool.sh check dabenova
+exit 2
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7m./scripts/tool.sh check 1x; echo "exit $?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./scripts/tool.sh check 1x; echo "exit $?"
+[?2004ltool.sh: user name must be 3-16 lowercase letters or digits, got '1x'
+exit 2
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7m./scripts/tool.sh newuser dabenova; echo "exit $?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./scripts/tool.sh newuser dabenova; echo "exit $?"
+[?2004ltool.sh: newuser needs root, run: sudo ./tool.sh newuser dabenova
+exit 4
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7m./scripts/tool.sh check dabenova; echo "exit $?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C./scripts/tool.sh check dabenova; echo "exit $?"
+[?2004ltool.sh: account 'dabenova' does not exist
+exit 1
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7msudo ./scripts/tool.sh newuser dabenova; echo "exit $?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo ./scripts/tool.sh newuser dabenova; echo "exit $?"
+[?2004l[sudo] password for student: 
+Set the first password for dabenova:
+New password: 
+Retype new password: 
+passwd: password updated successfully
+tool.sh: account 'dabenova' created, password must be changed at first login
+exit 0
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7msudo ./scripts/tool.sh check dabenova[27msudo ./scripts/tool.sh check dabenova
+[?2004luid=1001(dabenova) gid=1001(dabenova) groups=1001(dabenova),50(staff)
+dabenova:x:1001:1001::/home/dabenova:/bin/bash
+drwxr-x--- 2 dabenova dabenova 4096 Dec 27 00:08 /home/dabenova
+Last password change					: password must be changed
+Password expires					: password must be changed
+Password inactive					: password must be changed
+Account expires						: never
+Maximum number of days between password change		: 99999
+Number of days of warning before password expires	: 7
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7msudo ./scripts/tool.sh newuser dabenova; echo "exit $?"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo ./scripts/tool.sh newuser dabenova; echo "exit $?"
+[?2004ltool.sh: account 'dabenova' already exists - nothing changed
+exit 3
+[?2004h]0;student@lab01: ~/lab11-12-onboarding[01;32mstudent@lab01[00m:[01;34m~/lab11-12-onboarding[00m$ [7mexit[27mexit
+[?2004lexit
+
+Script done on 2026-12-27 00:09:49+05:00 [COMMAND_EXIT_CODE="0"]
