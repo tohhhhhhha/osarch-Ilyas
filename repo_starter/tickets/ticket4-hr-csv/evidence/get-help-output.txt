@@ -1,0 +1,60 @@
+﻿
+NAME
+    C:\Users\student\Desktop\ticket4\Build-StaffReport.ps1
+    
+SYNOPSIS
+    Cleans the HR staff export and builds a report by department.
+    
+    
+SYNTAX
+    C:\Users\student\Desktop\ticket4\Build-StaffReport.ps1 [-InputPath] <String> [-OutputDir] <String> [<CommonParameters>]
+    
+    
+DESCRIPTION
+    Removes duplicates by email, normalises department names and dates,
+    flags records with empty required fields.
+    
+
+PARAMETERS
+    -InputPath <String>
+        Path to the source CSV.
+        
+        Required?                    true
+        Position?                    1
+        Default value                
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
+    -OutputDir <String>
+        Directory for staff-clean.csv and staff-report.html.
+        
+        Required?                    true
+        Position?                    2
+        Default value                
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
+    <CommonParameters>
+        This cmdlet supports the common parameters: Verbose, Debug,
+        ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+        OutBuffer, PipelineVariable, and OutVariable. For more information, see 
+        about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216). 
+    
+INPUTS
+    
+OUTPUTS
+    
+    -------------------------- EXAMPLE 1 --------------------------
+    
+    PS C:\>.\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output
+    
+    
+    
+    
+    
+    
+    
+RELATED LINKS
+
+
+
