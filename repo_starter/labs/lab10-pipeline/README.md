@@ -140,4 +140,4 @@ output/fleet-clean.csv has all 23 rows after dedup with Status OK or FLAGGED and
 
 ## AI use
 
-I used Claude (AI). It explained the commands, gave me the script in small pieces that I pasted and ran one by one, and helped me write this README. I checked all numbers myself in the output.
+I used Claude (AI). It explained the commands. I checked all numbers myself in the output.
