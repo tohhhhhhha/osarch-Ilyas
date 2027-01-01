@@ -1,0 +1,55 @@
+Windows 11, CMD as Administrator. Diagnosis and fix, in order.
+
+C:\Users\student>ipconfig /all
+(Ethernet adapter Ethernet, trimmed)
+   IPv4 Address. . . . : 192.168.246.145(Preferred)
+   Subnet Mask . . . . : 255.255.255.0
+   Default Gateway . . : 192.168.246.2
+   DHCP Server . . . . : 192.168.246.254
+   DNS Servers . . . . : 10.13.37.53
+
+C:\Users\student>ping 8.8.8.8
+Reply from 8.8.8.8: bytes=32 time=83ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=85ms TTL=128
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+
+C:\Users\student>ping google.com
+Pinging google.com [10.13.37.5] with 32 bytes of data:
+Request timed out.
+Request timed out.
+Ping statistics for 10.13.37.5:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\Users\student>nslookup google.com
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  10.13.37.53
+*** Request to UnKnown timed-out
+
+C:\Users\student>type C:\Windows\System32\drivers\etc\hosts
+(default Microsoft comments, then)
+10.13.37.5   google.com www.google.com ya.ru
+
+C:\Users\student>netsh interface ip set dnsservers name="Ethernet" source=dhcp
+
+C:\Users\student>findstr /v "10.13.37.5" C:\Windows\System32\drivers\etc\hosts > %TEMP%\hosts.new
+C:\Users\student>move /y %TEMP%\hosts.new C:\Windows\System32\drivers\etc\hosts
+        1 file(s) moved.
+
+C:\Users\student>ipconfig /flushdns
+Successfully flushed the DNS Resolver Cache.
+
+C:\Users\student>nslookup google.com
+Server:  UnKnown
+Address:  192.168.246.2
+Name:    google.com.localdomain
+Addresses:  142.251.20.102
+          142.251.20.101
+
+C:\Users\student>ping google.com
+Pinging google.com [142.251.20.101] with 32 bytes of data:
+Reply from 142.251.20.101: bytes=32 time=89ms TTL=128
+Ping statistics for 142.251.20.101:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
