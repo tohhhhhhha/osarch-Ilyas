@@ -1,0 +1,82 @@
+**********************
+PowerShell transcript start
+Start time: 20270101084204
+Username: DESKTOP-5UHTR3O\student
+RunAs User: DESKTOP-5UHTR3O\student
+Configuration Name: 
+Machine: DESKTOP-5UHTR3O (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_arm64__8wekyb3d8bbwe\pwsh.exe
+Process ID: 11232
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is C:\lab10\step6-notes.txt
+PS C:\Users\student> cd $HOME
+PS C:\Users\student> & 'C:\lab10\lab10-pipeline\scripts\Get-FleetReport.ps1'
+Rows in: 25
+  duplicate removed: E1007 Gulnara Zhaksylykova
+  duplicate removed: E1015 zarina kenzhebekova
+Duplicates removed: 2
+Rows after dedup: 23
+Rows flagged: 6
+Rows OK:      17
+
+===== SUMMARY =====
+Rows in:            25
+Duplicates removed: 2
+Rows flagged:       6
+Rows OK:            17
+Check: 25 = 17 OK + 6 flagged + 2 duplicates
+Needs attention:    7 machines
+No owner:           2 machines
+Written: C:\lab10\lab10-pipeline\output\fleet-clean.csv
+Written: C:\lab10\lab10-pipeline\output\fleet-report.html
+PS C:\Users\student> & 'C:\lab10\lab10-pipeline\scripts\Get-FleetReport.ps1'
+Rows in: 25
+  duplicate removed: E1007 Gulnara Zhaksylykova
+  duplicate removed: E1015 zarina kenzhebekova
+Duplicates removed: 2
+Rows after dedup: 23
+Rows flagged: 6
+Rows OK:      17
+
+===== SUMMARY =====
+Rows in:            25
+Duplicates removed: 2
+Rows flagged:       6
+Rows OK:            17
+Check: 25 = 17 OK + 6 flagged + 2 duplicates
+Needs attention:    7 machines
+No owner:           2 machines
+Written: C:\lab10\lab10-pipeline\output\fleet-clean.csv
+Written: C:\lab10\lab10-pipeline\output\fleet-report.html
+PS C:\Users\student> Get-ChildItem 'C:\lab10\lab10-pipeline\output'
+
+    Directory: C:\lab10\lab10-pipeline\output
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---            1/1/2027  8:42 AM           3302 fleet-clean.csv
+-a---            1/1/2027  8:42 AM           7602 fleet-report.html
+
+PS C:\Users\student> Get-ChildItem 'C:\lab10\lab10-pipeline\output'
+
+    Directory: C:\lab10\lab10-pipeline\output
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---            1/1/2027  8:42 AM           3302 fleet-clean.csv
+-a---            1/1/2027  8:42 AM           7602 fleet-report.html
+
+PS C:\Users\student> Stop-Transcript
+**********************
+PowerShell transcript end
+End time: 20270101084235
+**********************
