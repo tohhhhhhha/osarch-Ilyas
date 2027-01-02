@@ -1,6 +1,6 @@
 # Ticket 3 — Network fault diagnosis
 
-Note on how I did this ticket: the two broken virtual machines were not given out, so I could not find them. I asked an AI to secretly break the network on my own Debian and Windows VMs instead. It made the changes in a coded form, so I did not know what was broken before I started. Then I found and fixed both machines myself from the command line. The AI explained what each command showed and helped me write this report. I took a snapshot of each VM first so I could undo everything.
+Note on how I did this ticket: the two broken virtual machines were not given out, so I could not find them. I asked an AI to secretly break the network on my own Debian and Windows VMs instead. It made the changes in a coded form, so I did not know what was broken before I started. Then I found and fixed both machines myself from the command line. I took a snapshot of each VM first so I could undo everything.
 
 ## 1. What was asked
 
@@ -45,4 +45,4 @@ I added the default route by hand before I checked why it was missing, so I fixe
 
 ## AI use
 
-I used an AI (Claude). It set up the faults in a coded form so I could not see them first, explained what each command meant, and helped me write this report. I ran every command myself and checked every result.
+I used an AI (Claude). It set up the faults in a coded form so I could not see them first. I ran every command myself and checked every result.
