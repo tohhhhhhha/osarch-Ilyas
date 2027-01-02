@@ -27,6 +27,8 @@ Windows (CMD). The machine could ping 8.8.8.8, so routing was fine, but ping goo
 
 Which shell made the search easier. For me bash was easier. On Linux I could read the one service with systemctl cat and then cat the script and see the exact line that broke it, all in plain text, in two steps. On Windows the same search needed more separate tools, ipconfig then nslookup then netsh, and the wrong DNS setting was harder to spot. So bash let me follow the clue down to the root cause in fewer steps.
 
+Another person reproduced this. Ayaulym Amangeldi ran the same fault on her own machine, a different computer on a different network (her gateway was 192.168.245.2, not mine), and found and fixed both faults by following this report and transcript-linux.md. She rebooted and checked again: the service stayed disabled and the default route came back from DHCP on its own, so the fix is permanent on her machine too. Her review and her full recorded session are in evidence/.
+
 ## 4. Evidence
 
 - [transcript-linux.md](transcript-linux.md) the four column table for Debian, with dead ends
@@ -34,6 +36,8 @@ Which shell made the search easier. For me bash was easier. On Linux I could rea
 - [explanation.md](explanation.md) three sentences for Madina
 - [evidence/linux-session.txt](evidence/linux-session.txt) the real bash output
 - [evidence/windows-session.txt](evidence/windows-session.txt) the real CMD output
+- [evidence/reproduction-ayaulym.md](evidence/reproduction-ayaulym.md) a classmate reproduced the fault and both fixes on a different machine and network, following this report
+- [evidence/session.log](evidence/session.log) her full recorded session: fault, diagnosis, fix and the checks after a reboot
 
 ## 5. What I would do differently
 
